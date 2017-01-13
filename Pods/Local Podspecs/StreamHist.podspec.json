@@ -1,0 +1,27 @@
+{
+  "name": "StreamHist",
+  "platforms": {
+    "ios": "10.0"
+  },
+  "summary": "histogram everything",
+  "version": "0.1.0",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": {
+    "Andrew Hill": "andrew@set.gl"
+  },
+  "homepage": "http://set.gl",
+  "source": {
+    "git": "git@gitlab.com:weareset/StreamHist.git",
+    "tag": "0.1.0"
+  },
+  "dependencies": {
+    "RealmSwift": [
+
+    ]
+  },
+  "requires_arc": true,
+  "source_files": "StreamHist/**/*.{swift}"
+}

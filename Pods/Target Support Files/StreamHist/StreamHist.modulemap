@@ -1,0 +1,6 @@
+framework module StreamHist {
+  umbrella header "StreamHist-umbrella.h"
+
+  export *
+  module * { export * }
+}

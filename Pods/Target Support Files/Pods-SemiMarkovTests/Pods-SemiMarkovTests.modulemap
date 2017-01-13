@@ -1,0 +1,6 @@
+framework module Pods_SemiMarkovTests {
+  umbrella header "Pods-SemiMarkovTests-umbrella.h"
+
+  export *
+  module * { export * }
+}
