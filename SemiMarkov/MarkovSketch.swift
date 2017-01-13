@@ -84,36 +84,6 @@ public class MarkovSketch {
   }
   
   /*
-   func query( path, use_duration=True) {
-   /*'''Return query result of path.
-   
-   Parameters
-   ----------
-   path: tuple
-   Path of state transitions (state_i, state_j, duration)
-   use_duration: boolean
-   Whether use duration or not
-   
-   Returns
-   -------
-   result: tuple
-   Contains the join probability of all paths (multiple paths lead to
-   multiplied probabilities) and each individual path component
-   probability: (joint_probability, [(transition: probability), ...])
-   '''*/
-   probs = []
-   for s1, s2, d in path {
-   prob = self.transition_probability(s1, s2)
-   if use_duration {
-   prob *= self.duration_density(s1, s2, d)
-   }
-   probs.append(prob)
-   }
-   return reduce(lambda x, y: x * y, probs, 1.0), list(zip(path, probs))
-   
-   }
-   */
-  /*
    func plot() {
    //# We hide the plotting modules here so that we don't need them to
    //# testing and play with models... only to plot
