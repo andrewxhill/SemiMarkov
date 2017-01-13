@@ -12,6 +12,10 @@
 		A2225C0D1E29418700E74E37 /* SemiMarkovTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C0C1E29418700E74E37 /* SemiMarkovTests.swift */; };
 		A2225C0F1E29418700E74E37 /* SemiMarkov.h in Headers */ = {isa = PBXBuildFile; fileRef = A2225C011E29418700E74E37 /* SemiMarkov.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A2225C191E2941F400E74E37 /* SemiMarkov.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C181E2941F400E74E37 /* SemiMarkov.swift */; };
+		A2225C1C1E29473300E74E37 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C1B1E29473300E74E37 /* Utils.swift */; };
+		A2225C1E1E294A7300E74E37 /* Transition.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C1D1E294A7300E74E37 /* Transition.swift */; };
+		A2225C201E29573D00E74E37 /* State.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C1F1E29573D00E74E37 /* State.swift */; };
+		A2225C221E295FEE00E74E37 /* MarkovSketch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C211E295FEE00E74E37 /* MarkovSketch.swift */; };
 		CAD55007C695EDC92AE48971 /* Pods_SemiMarkovTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384C002659694EE9F93680B3 /* Pods_SemiMarkovTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -37,6 +41,10 @@
 		A2225C0C1E29418700E74E37 /* SemiMarkovTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemiMarkovTests.swift; sourceTree = "<group>"; };
 		A2225C0E1E29418700E74E37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A2225C181E2941F400E74E37 /* SemiMarkov.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SemiMarkov.swift; sourceTree = "<group>"; };
+		A2225C1B1E29473300E74E37 /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		A2225C1D1E294A7300E74E37 /* Transition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Transition.swift; sourceTree = "<group>"; };
+		A2225C1F1E29573D00E74E37 /* State.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = State.swift; sourceTree = "<group>"; };
+		A2225C211E295FEE00E74E37 /* MarkovSketch.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MarkovSketch.swift; sourceTree = "<group>"; };
 		E1AA688EA511634D92BFC72A /* Pods-SemiMarkov.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SemiMarkov.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SemiMarkov/Pods-SemiMarkov.debug.xcconfig"; sourceTree = "<group>"; };
 		F531CB962A857967A9356649 /* Pods_SemiMarkov.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SemiMarkov.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -105,9 +113,13 @@
 		A2225C001E29418700E74E37 /* SemiMarkov */ = {
 			isa = PBXGroup;
 			children = (
+				A2225C211E295FEE00E74E37 /* MarkovSketch.swift */,
+				A2225C181E2941F400E74E37 /* SemiMarkov.swift */,
+				A2225C1F1E29573D00E74E37 /* State.swift */,
+				A2225C1D1E294A7300E74E37 /* Transition.swift */,
+				A2225C1B1E29473300E74E37 /* Utils.swift */,
 				A2225C011E29418700E74E37 /* SemiMarkov.h */,
 				A2225C021E29418700E74E37 /* Info.plist */,
-				A2225C181E2941F400E74E37 /* SemiMarkov.swift */,
 			);
 			path = SemiMarkov;
 			sourceTree = "<group>";
@@ -317,7 +329,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2225C1E1E294A7300E74E37 /* Transition.swift in Sources */,
 				A2225C191E2941F400E74E37 /* SemiMarkov.swift in Sources */,
+				A2225C1C1E29473300E74E37 /* Utils.swift in Sources */,
+				A2225C201E29573D00E74E37 /* State.swift in Sources */,
+				A2225C221E295FEE00E74E37 /* MarkovSketch.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

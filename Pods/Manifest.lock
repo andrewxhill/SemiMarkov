@@ -19,7 +19,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   StreamHist:
-    :commit: 1f1ceb63b3328d8e61c5dbd58947b47428d4721d
+    :commit: 66726c20bf470ccd89c046c53efda87ffae7f91f
     :git: git@gitlab.com:weareset/StreamHist.git
 
 SPEC CHECKSUMS:
