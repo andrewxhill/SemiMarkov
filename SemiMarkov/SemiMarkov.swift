@@ -18,24 +18,81 @@ import StreamHist
 
 public class SemiMarkov {
   
-  public var transitionStates = Array<State>()
+//  public var transitionStates = Array<State>()
+  public var states = Set<State>()
   public var density: Bool = false
   
-  public func add( i: State, j: State, duration: Double, count: Int = 1) {
-    i.add(state: j, duration: duration, count: count)
-    self.transitionStates.append(i)
+  public var count: Int {
+    return self.states.count
   }
   
+  public var transitionCount: Int {
+    var transitions = 0
+    for state in self.states {
+      for transition in state.transitions {
+        transitions += transition.counter
+      }
+    }
+    return transitions
+  }
+  
+//  public var states: Array<State> {
+    /*
+     Current set of all possible states.
+     
+     Notes
+     -----
+     1. This property could be memoized to speed calculations.
+     2. In python, this property should be computed via list comprehensions.
+     */
+//    var ret = Array<State>()
+//    for s1 in self.transitionStates {
+//      if ret.filter({$0 == s1}).count == 0 {
+//        ret.append(s1)
+//      }
+//      for s2 in s1.connections {
+//        if ret.filter({$0 == s2}).count == 0 {
+//          ret.append(s2)
+//        }
+//      }
+//    }
+//    return ret
+//  }
+  
+  public func add( i: State) {
+    if !self.states.contains(i) {
+      self.states.insert(i)
+    }
+  }
+  
+  
+  /*
+  public func add( i: State, j: State, duration: Double, count: Int = 1) {
+    i.add(state: j, duration: duration, count: count)
+    self.states.insert(i)
+    self.states.insert(j)
+  }
+ */
+  
   public func update( i: State, j: State, duration: Double, count: Int = 1) {
-    i.update(state: j, duration: duration, count: count)
+    if !self.states.contains(i) {
+      self.states.insert(i)
+    }
+
+    if let idx = self.states.index(of: j) {
+      self.states[idx].update(state: i, duration: duration, count: count)
+    } else {
+      j.update(state: i, duration: duration, count: count)
+      self.states.insert(j)
+    }
   }
   
   public func contains ( _ state: State ) -> Bool {
     // Test if a given state is in the sketch.
-    if self.transitionStates.filter({$0 == state}).count > 0 {
-      return true
-    }
-    return false
+//    if self.transitionStates.filter({$0 == state}).count > 0 {
+//      return true
+//    }
+    return self.states.contains(state)
   }
   
   
@@ -72,28 +129,6 @@ public class SemiMarkov {
     return results
   }
   
-  public var states: Array<State> {
-    /*
-     Current set of all possible states.
-     
-     Notes
-     -----
-     1. This property could be memoized to speed calculations.
-     2. In python, this property should be computed via list comprehensions.
-    */
-    var ret = Array<State>()
-    for s1 in self.transitionStates {
-      if ret.filter({$0 == s1}).count == 0 {
-        ret.append(s1)
-      }
-      for s2 in s1.connections {
-        if ret.filter({$0 == s2}).count == 0 {
-          ret.append(s2)
-        }
-      }
-    }
-    return ret
-  }
   
   public func merge( other: SemiMarkov ) {
     /*
@@ -103,14 +138,17 @@ public class SemiMarkov {
      -----
      1. If memoizing return results, this would have to reset the caches.
     */
-    for s1 in other.transitionStates {
-      if self.contains(s1) {
-        self.transitionStates.append(s1)
+    for s1 in other.states {
+      if !self.contains(s1) {
+        self.states.insert(s1)
       } else {
-        let target = self.transitionStates.filter({$0.id == s1.id})[0]
+        let target = self.states.filter({$0.id == s1.id})[0]
         for s2 in s1.connections {
-          if let idx = s1.transitionMap[s2.id] {
-            target.merge(state: s2, transition: s1.transitions[idx]  )
+          if let idx = s1.transitionMap[s2] {
+            if let s2state = self.states.filter({$0.id == s2}).first   {
+              //= self.states.filter({$0.id == s2})[0]
+              target.merge(state: s2state, transition: s1.transitions[idx]  )
+            }
           }
         }
       }
@@ -239,7 +277,7 @@ public class SemiMarkov {
       var trans_from = [String: Int]()
       
       var total = 0
-      for state in self.transitionStates {
+      for state in self.states {
         if state != remove {
           let tto = self.transition_count(i: state, j: remove)
           total += tto
@@ -249,12 +287,14 @@ public class SemiMarkov {
       }
       
       if total > 0 {
-        for s1 in self.transitionStates {
-          for s2 in s1.connections {
-            if s1 != remove && s2 != remove {
-              let count = trans_from[s1.id]! * trans_to[s2.id]! / total
-              // TODO: update durations/holding times?
-              s1.counterAdd(state: s2, count: count)
+        for s1 in self.states {
+          for s2id in s1.connections {
+            if s1 != remove && s2id != remove.id {
+              if let s2state = self.states.filter({$0.id == s2id}).first {
+                let count = trans_from[s1.id]! * trans_to[s2id]! / total
+                // TODO: update durations/holding times?
+                s1.counterAdd(state: s2state, count: count)
+              }
             }
           }
         }
@@ -263,7 +303,7 @@ public class SemiMarkov {
     }
   }
   
-  func _remove_all( removes: Array<State> ) {
+  func _remove_all( removes: Set<State> ) {
     //'''Remove states from the resulting model.'''
     for s in removes {
       self._remove_state(remove: s)
@@ -277,7 +317,7 @@ public class SemiMarkov {
   }
   
   func _discard_state( discard: State) {
-    for s in self.transitionStates {
+    for s in self.states {
       self._discard_transition(i: discard, j: s)
       self._discard_transition(i: s, j: discard)
     }
@@ -295,31 +335,34 @@ public class SemiMarkov {
      If least is not None, then only keep the states with a total
      visitation count above least.
     */
-    for s1 in self.transitionStates {
-      for s2 in s1.connections {
-        if self.transition_probability(i: s1, j: s2) <= 1e-6 {
-          self._discard_transition(i: s1, j: s2)
+    for s1 in self.states {
+      for s2id in s1.connections {
+        if let s2state = self.states.filter({$0.id == s2id}).first  {
+          if self.transition_probability(i: s1, j: s2state) <= 1e-6 {
+            self._discard_transition(i: s1, j: s2state)
+          }
         }
       }
     }
-    var frequent = self.transitionStates
+    var frequent = Array(self.states)
     if least > 0 {
       frequent = frequent.filter{ self.visitation_count(state: $0) > least}
     }
     if topn > 0 {
-      frequent = frequent.sorted{ return self.visitation_count(state: $0) < self.visitation_count(state: $1) }
+      let nfrequent = frequent.sorted{ return self.visitation_count(state: $0) < self.visitation_count(state: $1) }
       var limited = Array<State>()
       var ct = 0
-      while ct < min(frequent.count, topn) {
-        limited.append(frequent[ct])
+      while ct < min(nfrequent.count, topn) {
+        limited.append(nfrequent[ct])
         ct += 1
       }
       frequent = limited
     }
     
-    let removes = self.transitionStates.filter{ state in
-      frequent.filter({$0 == state }).count == 0
-    }
+//    let removes = self.states.filter{ state in
+//      frequent.filter({$0 == state }).count == 0
+//    }
+    let removes: Set<State> = self.states.subtracting(Set(frequent))
     
     self._remove_all(removes: removes)
     /*# TODO: May be sufficient to simply 'discard' states instead of

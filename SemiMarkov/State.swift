@@ -10,29 +10,44 @@ import Foundation
 import StreamHist
 
 public class State: Hashable {
-  var connections = Array<State>()
+  var connections = Array<String>()
   var transitions = Array<Transition>()
   var transitionMap = [String: Int]()
   var id = ""
   
-  public init(cluster: Cluster) {
-    self.id = cluster.id
+  public init(id: String) {
+    self.id = id
   }
   
-  public func contains ( _ state: State ) -> Bool {
-    // Test if a given state is in the sketch.
-    if self.connections.filter({$0 == state}).count == 0  {
-      return true
+  public func update(state: State, duration: Double, count: Int) {
+    if let index = self.transitionMap[state.id] {
+      self.transitions[index].update(duration: duration, count: count)
+      self.storeConnection(state: state)
+    } else {
+      self.add(state: state, duration: duration, count: count)
     }
-    return false
   }
   
   public func add(state: State, duration: Double, count: Int) {
     let trans = Transition()
     trans.update(duration: duration, count: count)
     self.transitions.append(trans)
-    transitionMap[state.id] = self.transitions.count - 1
+    self.transitionMap[state.id] = self.transitions.count - 1
     self.storeConnection(state: state)
+  }
+  
+  public func storeConnection(state: State) {
+    if self.connections.filter({$0 == state.id}).count == 0 {
+      self.connections.append(state.id)
+    }
+  }
+  
+  public func contains ( _ state: State ) -> Bool {
+    // Test if a given state is in the sketch.
+    if self.connections.filter({$0 == state.id}).count == 0  {
+      return true
+    }
+    return false
   }
   
   public func merge(state: State, transition: Transition) {
@@ -46,21 +61,6 @@ public class State: Hashable {
     }
   }
   
-  public func update(state: State, duration: Double, count: Int) {
-    if let index = transitionMap[state.id] {
-      transitions[index].update(duration: duration, count: count)
-      self.storeConnection(state: state)
-    } else {
-      self.add(state: state, duration: duration, count: count)
-    }
-  }
-  
-  public func storeConnection(state: State) {
-    if self.connections.filter({$0 == state}).count == 0 {
-      self.connections.append(state)
-    }
-  }
-  
   public func counter(state: State) -> Int {
     if let index = self.transitionMap[state.id] {
       return self.transitions[index].counter
@@ -71,7 +71,7 @@ public class State: Hashable {
   public func duration_density(state: State, x: Double) -> Double {
     if let index = self.transitionMap[state.id] {
       let trans = self.transitions[index]
-      return trans.duration_density(x: x)
+      return trans.duration_density(x)
     }
     return 0
   }
@@ -96,7 +96,7 @@ public class State: Hashable {
       }
       self.transitionMap.removeValue(forKey: remove.id)
     }
-    if let index = self.connections.index(where: { (S) -> Bool in S.id == remove.id }) {
+    if let index = self.connections.index(where: { (S) -> Bool in S == remove.id }) {
       self.connections.remove(at: index)
     }
   }

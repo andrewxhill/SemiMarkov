@@ -19,11 +19,24 @@ public class MarkovSketch {
   var npoints: Int = 0
   var current_state: State?
   var current_time: Date = Date()
+  var current_duration: Double = 0.0
   
   public init() {
     self.model = SemiMarkov()
     self.npoints = 0
     self.current_time = Date()
+  }
+  
+  public var count: Int {
+    return self.model.count
+  }
+  
+  public var transitionCount: Int {
+    return self.model.transitionCount
+  }
+  
+  public var states: Set<State> {
+    return self.model.states
   }
   
   public func add( state: State, time: Date ) {
@@ -47,14 +60,40 @@ public class MarkovSketch {
     self.npoints += 1  // Update count of points seen so far
   }
   
-  public var count: Int {
-    // Number of states in the underlying SemiMarkov model.
-    return self.model.transitionStates.count
+  
+  public func add( state: State, duration: Double ) {
     
+    if self.current_state == nil {
+      self.model.add(i: state)
+      self.current_state = state
+      self.current_time = Date()
+      self.current_duration = duration
+    } else if state != self.current_state {
+      self.model.update(i: state, j: self.current_state!, duration: duration, count: 1)
+      self.current_state = state
+      self.current_time = Date()
+      self.current_duration = duration 
+    }
+    self.npoints += 1  // Update count of points seen so far
   }
   
+  
+//  public func update( state: State, duration: Double ) {
+//    if self.current_state == nil {
+//      self.add(state: state, duration: duration)
+//    } else if state == self.current_state {
+//      
+//    } else {
+//      print("add another")
+//      self.model.update(i: state, j: self.current_state!, duration: duration, count: 1)
+//      self.current_state = state
+//      self.current_time = Date()
+//    }
+//    self.npoints += 1  // Update count of points seen so far
+//  }
+  
   public func query( paths: Array<(State, State, Double)>, use_duration: Bool = true) -> Array<(State, State, Double, Double, Double)>  {
-    //'''Query the underlying SemiMarkov model.'''
+    // Query the underlying SemiMarkov model.
     return self.model.query(paths: paths, use_duration: use_duration)
   }
   
@@ -79,9 +118,6 @@ public class MarkovSketch {
     
   }
   */
-  public var states: Array<State> {
-    return self.model.transitionStates
-  }
   
   /*
    func plot() {

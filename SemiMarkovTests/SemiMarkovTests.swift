@@ -10,27 +10,22 @@ import XCTest
 @testable import SemiMarkov
 
 class SemiMarkovTests: XCTestCase {
-    
-    override func setUp() {
-        super.setUp()
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+  
+  func testInit() {
+    let ac = MarkovSketch()
+    XCTAssert(ac.count < 1)
+  }
+  
+  func testAdd() {
+    let ac = MarkovSketch()
+    let state_count = 10
+    let ps = Events(state_count: state_count)
+    for p in ps {
+      ac.add(state: p.0, duration: Double(p.1))
     }
-    
-    override func tearDown() {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-        super.tearDown()
-    }
-    
-    func testExample() {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-    }
-    
-    func testPerformanceExample() {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
-    }
-    
+    XCTAssert(ac.transitionCount == ps.count - 1) // slices in a loaf
+    XCTAssert(ac.npoints == ps.count) 
+    XCTAssert(ac.states.count == state_count)
+  }
+  
 }
