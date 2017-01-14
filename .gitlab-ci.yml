@@ -1,0 +1,16 @@
+stages:
+  - build
+
+build_project:
+  stage: build
+  script:
+    - xcodebuild clean -workspace SemiMarkov.xcworkspace -scheme SemiMarkov | xcpretty
+    - xcodebuild test -workspace SemiMarkov.xcworkspace -scheme SemiMarkov -destination 'platform=iOS Simulator,name=iPhone 7,OS=10.2' | tee xcodebuild.log | xcpretty -s
+  artifacts:
+    paths:
+      - xcodebuild.log
+  tags:
+    - ios_10-2
+    - xcode_8-2
+    - macos_10-12
+    
