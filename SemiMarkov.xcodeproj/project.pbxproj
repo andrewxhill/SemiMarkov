@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		08FBE76B7E4028689A790788 /* Pods_SemiMarkov.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F531CB962A857967A9356649 /* Pods_SemiMarkov.framework */; };
+		A21464771E2C42EE00AC6787 /* SemiMarkov.podspec in Resources */ = {isa = PBXBuildFile; fileRef = A21464761E2C42EE00AC6787 /* SemiMarkov.podspec */; };
 		A2225C081E29418700E74E37 /* SemiMarkov.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2225BFE1E29418700E74E37 /* SemiMarkov.framework */; };
 		A2225C0D1E29418700E74E37 /* SemiMarkovTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2225C0C1E29418700E74E37 /* SemiMarkovTests.swift */; };
 		A2225C0F1E29418700E74E37 /* SemiMarkov.h in Headers */ = {isa = PBXBuildFile; fileRef = A2225C011E29418700E74E37 /* SemiMarkov.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -36,6 +37,7 @@
 		317C87E2B00CAF0478E4D844 /* Pods-SemiMarkovTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SemiMarkovTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SemiMarkovTests/Pods-SemiMarkovTests.debug.xcconfig"; sourceTree = "<group>"; };
 		384C002659694EE9F93680B3 /* Pods_SemiMarkovTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SemiMarkovTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		625E679F55F28E3457611745 /* Pods-SemiMarkov.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SemiMarkov.release.xcconfig"; path = "Pods/Target Support Files/Pods-SemiMarkov/Pods-SemiMarkov.release.xcconfig"; sourceTree = "<group>"; };
+		A21464761E2C42EE00AC6787 /* SemiMarkov.podspec */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SemiMarkov.podspec; sourceTree = "<group>"; };
 		A2225BFE1E29418700E74E37 /* SemiMarkov.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = SemiMarkov.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2225C011E29418700E74E37 /* SemiMarkov.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SemiMarkov.h; sourceTree = "<group>"; };
 		A2225C021E29418700E74E37 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -102,6 +104,7 @@
 				A2225BFF1E29418700E74E37 /* Products */,
 				61401AAFCD783B32176E438D /* Pods */,
 				6606208401EFC68E3E3342E7 /* Frameworks */,
+				A21464761E2C42EE00AC6787 /* SemiMarkov.podspec */,
 			);
 			sourceTree = "<group>";
 		};
@@ -240,6 +243,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A21464771E2C42EE00AC6787 /* SemiMarkov.podspec in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
