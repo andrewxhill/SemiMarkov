@@ -1,9 +1,16 @@
 //
 //  Utils.swift
-//  SemiMarkov
+//  SemiMarkovTests
+//  A semi-Markov model with approximate durations.
 //
-//  Created by Andrew Hill on 1/14/17.
+//  Created by Andrew Hill on 1/13/17.
 //  Copyright © 2017 Set. All rights reserved.
+//
+//  based off https://raw.githubusercontent.com/carsonfarmer/predicure/
+//  Copyright © 2017 Carson J. Q. Farmer <carson@set.gl>
+//  Some ideas borrowed from https://github.com/aijunbai/user-modelling
+//  Copyright © 2015 Aijun Bai, Alibaba Inc.
+//  All rights reserved. BSD-2 Licensed.
 //
 
 import XCTest
@@ -39,12 +46,12 @@ public func all_close(s: Array<Double>, t: Array<Double>, tol: Double = 1e-8) ->
   return true
 }
 
-func Transitions(state_count: Int = 10) -> Array<(State, State, Double)> {
+func Transitions(stateCount: Int = 10) -> Array<(State, State, Double)> {
   // Return sequence of random 'transitions' with random 'holding times'.
   var ids = [String]()
   var states = [State]()
   var holds = [Double]()
-  for _ in 0..<state_count {
+  for _ in 0..<stateCount {
     let id = UUID().uuidString
     states.append( State(id: id) )
     ids.append(id)
