@@ -12,12 +12,12 @@ import XCTest
 class PlotTests: XCTestCase {
   
   func testPlotSimulation() {
-    let ac = MarkovSketch()
+    let ac = SemiMarkov()
     let state_count = 5
-    let ps = Events(state_count: state_count)
+    let ps = Transitions(state_count: state_count)
     
     for p in ps {
-      ac.add(state: p.0, duration: Double(p.1))
+      ac.update(i: p.0, j: p.1, duration: p.2)
     }
     
     for state in ac.states {

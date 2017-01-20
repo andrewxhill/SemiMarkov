@@ -18,9 +18,10 @@ import StreamHist
 
 public class SemiMarkov {
   
-//  public var transitionStates = Array<State>()
+  //  public var transitionStates = Array<State>()
   public var states = Set<State>()
-  public var density: Bool = false
+//  public var density: Bool = false
+  public var npoints: Int = 0
   
   public var count: Int {
     return self.states.count
@@ -36,82 +37,83 @@ public class SemiMarkov {
     return transitions
   }
   
-//  public var states: Array<State> {
-    /*
-     Current set of all possible states.
-     
-     Notes
-     -----
-     1. This property could be memoized to speed calculations.
-     2. In python, this property should be computed via list comprehensions.
-     */
-//    var ret = Array<State>()
-//    for s1 in self.transitionStates {
-//      if ret.filter({$0 == s1}).count == 0 {
-//        ret.append(s1)
-//      }
-//      for s2 in s1.connections {
-//        if ret.filter({$0 == s2}).count == 0 {
-//          ret.append(s2)
-//        }
-//      }
-//    }
-//    return ret
-//  }
+  //  public var states: Array<State> {
+  /*
+   Current set of all possible states.
+   
+   Notes
+   -----
+   1. This property could be memoized to speed calculations.
+   2. In python, this property should be computed via list comprehensions.
+   */
+  //    var ret = Array<State>()
+  //    for s1 in self.transitionStates {
+  //      if ret.filter({$0 == s1}).count == 0 {
+  //        ret.append(s1)
+  //      }
+  //      for s2 in s1.connections {
+  //        if ret.filter({$0 == s2}).count == 0 {
+  //          ret.append(s2)
+  //        }
+  //      }
+  //    }
+  //    return ret
+  //  }
   
-  public func add( i: State) {
-    if !self.states.contains(i) {
-      self.states.insert(i)
-    }
-  }
+  //  public func add( i: State) {
+  //    if !self.states.contains(i) {
+  //      self.states.insert(i)
+  //    }
+  //  }
   
   
   /*
-  public func add( i: State, j: State, duration: Double, count: Int = 1) {
-    i.add(state: j, duration: duration, count: count)
-    self.states.insert(i)
-    self.states.insert(j)
-  }
- */
+   public func add( i: State, j: State, duration: Double, count: Int = 1) {
+   i.add(state: j, duration: duration, count: count)
+   self.states.insert(i)
+   self.states.insert(j)
+   }
+   */
   
   public func update( i: State, j: State, duration: Double, count: Int = 1) {
     if !self.states.contains(i) {
       self.states.insert(i)
     }
-
+    
     if let idx = self.states.index(of: j) {
       self.states[idx].update(state: i, duration: duration, count: count)
     } else {
       j.update(state: i, duration: duration, count: count)
       self.states.insert(j)
     }
+    self.npoints += count
   }
   
   public func contains ( _ state: State ) -> Bool {
     // Test if a given state is in the sketch.
-//    if self.transitionStates.filter({$0 == state}).count > 0 {
-//      return true
-//    }
+    //    if self.transitionStates.filter({$0 == state}).count > 0 {
+    //      return true
+    //    }
     return self.states.contains(state)
   }
   
   
   public func query( paths: Array<(State, State, Double)>, use_duration: Bool)  -> Array<(State, State, Double, Double, Double)> {
     /*
-      Return query result of path.
-      Parameters
-      ----------
-      path: tuple
-      Path of state transitions (state_i, state_j, duration)
-      use_duration: boolean
-      Whether use duration or not
-      Returns
-      -------
-      result: tuple
-      Contains the join probability of all paths (multiple paths lead to
-      multiplied probabilities) and each individual path component
-      probability: (joint_probability, [(transition: probability), ...])
-    */
+     Return query result of path.
+     Parameters
+     ----------
+     path: tuple
+     Path of state transitions (state_i, state_j, duration)
+     use_duration: boolean
+     Whether use duration or not
+     Returns
+     -------
+     result: tuple
+     Contains the join probability of all paths (multiple paths lead to
+     multiplied probabilities) and each individual path component
+     probability: (joint_probability, [(transition: probability), ...])
+     */
     
     var probs = Array<Double>()
     for (s1, s2, d) in paths {
@@ -137,7 +139,7 @@ public class SemiMarkov {
      Notes
      -----
      1. If memoizing return results, this would have to reset the caches.
-    */
+     */
     for s1 in other.states {
       if !self.contains(s1) {
         self.states.insert(s1)
@@ -162,7 +164,7 @@ public class SemiMarkov {
      Notes
      -----
      1. This property could be memoized to speed calculations.
-    */
+     */
     return self.visitation_from(state: state) + self.visitation_to(state: state)
     
   }
@@ -174,7 +176,7 @@ public class SemiMarkov {
      Notes
      -----
      1. This property could be memoized to speed calculations.
-    */
+     */
     var result = 0
     for s in self.states {
       result += self.transition_count(i: state, j: s)
@@ -189,7 +191,7 @@ public class SemiMarkov {
      Notes
      -----
      1. This property could be memoized to speed calculations.
-    */
+     */
     var result = 0
     for s in self.states {
       result += self.transition_count(i: s, j: state)
@@ -204,7 +206,7 @@ public class SemiMarkov {
      Notes
      -----
      1. This property could be memoized to speed calculations.
-    */
+     */
     if self.contains(i) {
       if i.contains(j) {
         return i.counter(state: j)
@@ -220,7 +222,7 @@ public class SemiMarkov {
      Notes
      -----
      1. This property could be memoized to speed calculations.
-    */
+     */
     var prob = 0.0
     if self.contains(i) {
       if i.contains(j) {
@@ -230,25 +232,25 @@ public class SemiMarkov {
     return max(prob, 1e-6)
   }
   /*
-  public func duration( i: State, j: State ) -> Array<Double> {
-    /*
-     Duration array from state1 to state2.
-     
-     Notes
-     -----
-     1. This property could be memoized to speed calculations.
-    */
-    
-    if self.contains(i) {
-      if i.contains(j) {
-        return i.holding(state: j)
-      }
-    }
-    
-    return []
-    
-  }
-  */
+   public func duration( i: State, j: State ) -> Array<Double> {
+   /*
+   Duration array from state1 to state2.
+   
+   Notes
+   -----
+   1. This property could be memoized to speed calculations.
+   */
+   
+   if self.contains(i) {
+   if i.contains(j) {
+   return i.holding(state: j)
+   }
+   }
+   
+   return []
+   
+   }
+   */
   
   func duration_density( i: State, j: State, x: Double) -> Double {
     /*
@@ -258,7 +260,7 @@ public class SemiMarkov {
      -----
      1. This property could be memoized to speed calculations.
      2. This value could be smoothed to account for uncertainty in times.
-    */
+     */
     
     var prob = 0.0
     if self.contains(i) {
@@ -268,7 +270,7 @@ public class SemiMarkov {
     }
     return max(prob, 1e-6)
   }
- 
+  
   func _remove_state( remove: State ) {
     // Remove the given state from the model, ajusting counts accordingly.
     if self.contains(remove) {
@@ -322,6 +324,15 @@ public class SemiMarkov {
       self._discard_transition(i: s, j: discard)
     }
   }
+  
+  func batch( transitions: Array<(State, State, Double)> ) {
+    // No checks, no nothing... just batch processing, pure and simple!
+    for (i, j, duration) in transitions {
+      self.update(i: i, j: j, duration: duration)
+    }
+    
+  }
+  
   func clean( topn: Int = 0, least: Int = 0) {
     /*
      Clean model by removing unlikely transitions and infrequent states.
@@ -334,7 +345,7 @@ public class SemiMarkov {
      least : int
      If least is not None, then only keep the states with a total
      visitation count above least.
-    */
+     */
     for s1 in self.states {
       for s2id in s1.connections {
         if let s2state = self.states.filter({$0.id == s2id}).first  {
@@ -359,9 +370,9 @@ public class SemiMarkov {
       frequent = limited
     }
     
-//    let removes = self.states.filter{ state in
-//      frequent.filter({$0 == state }).count == 0
-//    }
+    //    let removes = self.states.filter{ state in
+    //      frequent.filter({$0 == state }).count == 0
+    //    }
     let removes: Set<State> = self.states.subtracting(Set(frequent))
     
     self._remove_all(removes: removes)
@@ -371,13 +382,3 @@ public class SemiMarkov {
      # of removing things nicely?*/
   }
 }
-
-
-
-
-
-
-
-
-
-        

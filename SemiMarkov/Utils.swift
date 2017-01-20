@@ -64,7 +64,6 @@ public func smoothed(hist: StreamHist, x: Double, window: Bool) -> Double {
       return result / Double(W.count)
     }
   }
-
   return hist.pdf(x)
 }
 

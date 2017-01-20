@@ -10,7 +10,7 @@ import XCTest
 @testable import SemiMarkov
 
 
-public func poissonRvs(lambda: Double) -> Int {
+public func poissonRvs(lambda: Double) -> Double {
   var k = 0
   var prob = exp(-lambda)
   var cdf = prob
@@ -20,7 +20,7 @@ public func poissonRvs(lambda: Double) -> Int {
     cdf += prob
     k += 1
   }
-  return k
+  return Double(k)
 }
 
 public func contains_same(s: Array<Double>, t: Array<Double>) -> Bool {
@@ -39,36 +39,36 @@ public func all_close(s: Array<Double>, t: Array<Double>, tol: Double = 1e-8) ->
   return true
 }
 
-func Events(state_count: Int = 10) -> Array<(State, Int)> {
-  // Return sequence of random 'states' with random 'times'.
+func Transitions(state_count: Int = 10) -> Array<(State, State, Double)> {
+  // Return sequence of random 'transitions' with random 'holding times'.
   var ids = [String]()
   var states = [State]()
   var holds = [Double]()
   for _ in 0..<state_count {
     let id = UUID().uuidString
-    states.append(
-      State(id: id)
-    )
+    states.append( State(id: id) )
     ids.append(id)
     // Random holding times between 12 hours and 1 hour
     let t = 3600.0 + 3600 * 12 * (Double(arc4random()) / Double(UINT32_MAX))
     holds.append(t)
   }
-  var total_time = 0
-  var events = Array<(State, Int)>()
-  var last_state_id = ""
+  var total_time = 0.0
+  var events = Array<(State, State, Double)>()
+  var last_state = states[0]
   var uniqueStates = Set<String>()
+  var first = true
   while total_time < 3600*72 || uniqueStates.count < states.count {  // 72 hours for now
-    let i = Int(arc4random_uniform(UInt32(states.count)))
+    let i = first == true ? 0 : Int(arc4random_uniform(UInt32(states.count)))
     let state = states[i]
-    
-    if state.id != last_state_id {
+    first = false
+    let dwell = poissonRvs(lambda: holds[i] / 3600.0) * 3600
+    if state.id != last_state.id {
       uniqueStates.insert(state.id)
-      last_state_id = state.id
-      let dwell = poissonRvs(lambda: holds[i] / 3600.0) * 3600
-      total_time += dwell
-      events.append((state, dwell))
+      last_state = state
+      events.append((state, last_state, dwell))
     }
+    total_time += dwell
   }
   return events
 }
+

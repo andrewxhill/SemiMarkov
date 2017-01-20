@@ -28,7 +28,8 @@ public class Transition {
   }
   
   public func duration_density( _ x: Double ) -> Double {
-    return smoothed(hist: self.holding, x: x, window: false)  // window? defaults to std dev
+    // TODO: What is a good window size? Defaults to std dev in smoothed...
+    return smoothed(hist: self.holding, x: x, window: false)
   }
   
   public func midpoint_pdf() -> Double {
@@ -36,7 +37,6 @@ public class Transition {
     let mn = self.holding._min
     let mp = mn + (mx - mn) / 2
     return self.holding.pdf(mp)
-    //return smoothed(hist: , x: mp, window: false)  // window? defaults to std dev
   }
   
 }

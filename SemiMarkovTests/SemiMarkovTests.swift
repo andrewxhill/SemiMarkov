@@ -12,18 +12,18 @@ import XCTest
 class SemiMarkovTests: XCTestCase {
   
   func testInit() {
-    let ac = MarkovSketch()
+    let ac = SemiMarkov()
     XCTAssert(ac.count < 1)
   }
   
   func testAdd() {
-    let ac = MarkovSketch()
+    let ac = SemiMarkov()
     let state_count = 10
-    let ps = Events(state_count: state_count)
+    let ps = Transitions(state_count: state_count)
     for p in ps {
-      ac.add(state: p.0, duration: Double(p.1))
+      ac.update(i: p.0, j: p.1, duration: p.2)
     }
-    XCTAssert(ac.transitionCount == ps.count - 1) // slices in a loaf
+    XCTAssert(ac.transitionCount == ps.count) // slices in a loaf
     XCTAssert(ac.npoints == ps.count) 
     XCTAssert(ac.states.count == state_count)
   }
