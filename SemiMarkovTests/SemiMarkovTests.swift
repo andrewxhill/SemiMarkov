@@ -20,10 +20,12 @@ class SemiMarkovTests: XCTestCase {
   
   func testInit() {
     let ac = SemiMarkov()
+    XCTAssert(ac.states.count < 1)
+    XCTAssert(ac.transitionCount < 1)
     XCTAssert(ac.stateCount < 1)
   }
-  
-  func testAdd() {
+ 
+  func testUpdate() {
     let ac = SemiMarkov()
     let stateCount = 10
     let ps = Transitions(stateCount: stateCount)
@@ -33,5 +35,18 @@ class SemiMarkovTests: XCTestCase {
     XCTAssert(ac.transitionCount == ps.count) // slices in a loaf
     XCTAssert(ac.stateCount == stateCount)
   }
-  
+
+  func testBatch() {
+    let update = SemiMarkov()
+    let stateCount = 10
+    let ps = Transitions(stateCount: stateCount)
+    for p in ps {
+      update.update(i: p.0, j: p.1, duration: p.2)
+    }
+    let batch = SemiMarkov()
+    batch.batch(transitions: ps)
+    XCTAssert(update.states == batch.states)
+    XCTAssert(update.stateCount == batch.stateCount)
+    XCTAssert(update.transitionCount == batch.transitionCount)
+  }
 }
