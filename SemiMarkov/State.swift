@@ -44,7 +44,7 @@ public class State: Hashable {
   public func update( state: State, duration: Double, count: Int ) {
     if let index = transitionMap[state.id] {
       transitions[index].update(duration: duration, count: count)
-      storeConnection(state: state)
+//      storeConnection(state: state)
     } else {
       add(state: state, duration: duration, count: count)
     }
@@ -85,29 +85,30 @@ public class State: Hashable {
     - state: The State to check for.
   */
   public func contains( _ state: State ) -> Bool {
-    if connections.filter({$0 == state.id}).count == 0  {
+    if connections.filter({$0 == state.id}).count > 0  {
       return true
     }
     return false
   }
   
-  /**
-  Merge a given State and corresponding Transition into this State.
-   
-  - Parameters:
-    - state: The State to add to this State.
-    - transition: The Transition that describes the move from this State.
-  */
-  public func merge( state: State, transition: Transition ) {
-    if let index = transitionMap[state.id] {
-      transitions[index].holding.merge(transition.holding)
-      transitions[index].counter += transition.counter
-    } else {
-      transitions.append(transition)
-      transitionMap[state.id] = transitions.count - 1
-      storeConnection(state: state)
-    }
-  }
+//  /**
+//  Merge a given State and corresponding Transition into this State.
+//   
+//  - Parameters:
+//    - state: The State to add to this State.
+//    - transition: The Transition that describes the move from this State.
+//  */
+//  // TODO: Move this to a wrapper class?
+//  public func merge( state: State, transition: Transition ) {
+//    if let index = transitionMap[state.id] {
+//      transitions[index].holding.merge(transition.holding)
+//      transitions[index].counter += transition.counter
+//    } else {
+//      transitions.append(transition)
+//      transitionMap[state.id] = transitions.count - 1
+//      storeConnection(state: state)
+//    }
+//  }
   
   /**
   Return the number of transitions from this State to state.

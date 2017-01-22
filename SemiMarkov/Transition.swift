@@ -42,7 +42,7 @@ public class Transition {
     - duration: A duration to add to the underlying holding time distribution.
     - count: Additional transition count to add to the current count.
   */
-  public func update( duration: Double, count: Int ) {
+  public func update( duration: Double, count: Int = 1 ) {
     counter += count
     holding.update(n: duration)
   }

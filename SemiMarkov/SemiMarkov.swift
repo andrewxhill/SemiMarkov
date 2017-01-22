@@ -93,7 +93,7 @@ public class SemiMarkov {
   
   - Returns: An Array of tuples with state transitions and corresponding
     probabilities. The tuple also includes the joint probability of the query
-    'chain': (start, end, duration, probability, join probability)
+    'chain': (start, end, duration, probability, joint probability)
    
   */
   public func query( paths: Array<(State, State, Double)>, useDuration: Bool )
@@ -104,10 +104,10 @@ public class SemiMarkov {
       var prob = transitionProbability(i: s1, j: s2)
       if useDuration {
         prob *= durationDensity(i: s1, j: s2, d: d)
-        probs.append(prob)
       }
+      probs.append(prob)
     }
-    let jointProbability = probs.reduce(1.0, {$0 + $1})
+    let jointProbability = probs.reduce(1.0, {$0 * $1})
     var results = Array<(State, State, Double, Double, Double)>()
     for ((s1, s2, d), prob) in zip(paths, probs) {
       results.append((s1, s2, d, prob, jointProbability))
@@ -146,7 +146,7 @@ public class SemiMarkov {
   - Parameters:
     - state: The State to count visitations to and from.
   */
-  private func visitationCount( state: State ) -> Int {
+  func visitationCount( state: State ) -> Int {
     return visitationFrom(state: state) + visitationTo(state: state)
   }
   
@@ -188,7 +188,7 @@ public class SemiMarkov {
   public func transitionCount( i: State, j: State ) -> Int {
     if contains(i) {
       if i.contains(j) {
-        return i.counter(state: j)
+        return j.counter(state: i)
       }
     }
     return 0
@@ -223,7 +223,7 @@ public class SemiMarkov {
     var prob = 0.0
     if contains(i) {
       if i.contains(j) {
-        prob = i.durationDensity(state: j, d: d)
+        prob = j.durationDensity(state: i, d: d)
       }
     }
     return max(prob, 1e-6)
@@ -235,7 +235,7 @@ public class SemiMarkov {
   - Parameters:
     - remove: The state to remove from the model.
   */
-  func removeState( remove: State ) {
+  private func removeState( remove: State ) {
     if contains(remove) {
       var transTo = [String: Int]()
       var transFrom = [String: Int]()

@@ -63,18 +63,17 @@ func Transitions(stateCount: Int = 10) -> Array<(State, State, Double)> {
   var events = Array<(State, State, Double)>()
   var last_state = states[0]
   var uniqueStates = Set<String>()
-  var first = true
   while total_time < 3600*72 || uniqueStates.count < states.count {  // 72 hours for now
-    let i = first == true ? 0 : Int(arc4random_uniform(UInt32(states.count)))
+    let i = Int(arc4random_uniform(UInt32(states.count)))
     let state = states[i]
-    first = false
-    let dwell = poissonRvs(lambda: holds[i] / 3600.0) * 3600
     if state.id != last_state.id {
+      // dwell time is technically wrong here, associted with current state not last state
+      let dwell = poissonRvs(lambda: holds[i] / 3600.0)
       uniqueStates.insert(state.id)
+      events.append((last_state, state, dwell))
       last_state = state
-      events.append((state, last_state, dwell))
+      total_time += dwell
     }
-    total_time += dwell
   }
   return events
 }
