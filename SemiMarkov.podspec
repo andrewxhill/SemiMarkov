@@ -8,7 +8,6 @@ Pod::Spec.new do |s|
   s.author = { "Andrew Hill" => "andrew@set.gl" }
   s.homepage = "http://set.gl"
   s.source = { :git => "git@gitlab.com:weareset/SemiMarkov.git", :tag => "#{s.version}"}
-  s.dependency 'RealmSwift'
   s.dependency 'StreamHist'
   s.requires_arc = true
   s.source_files = "SemiMarkov/**/*.{swift}"

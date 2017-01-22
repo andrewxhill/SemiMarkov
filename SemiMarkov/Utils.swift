@@ -1,9 +1,16 @@
 //
 //  Utils.swift
 //  SemiMarkov
+//  A semi-Markov model with approximate durations.
 //
 //  Created by Andrew Hill on 1/13/17.
 //  Copyright © 2017 Set. All rights reserved.
+//
+//  based off https://raw.githubusercontent.com/carsonfarmer/predicure/
+//  Copyright © 2017 Carson J. Q. Farmer <carson@set.gl>
+//  Some ideas borrowed from https://github.com/aijunbai/user-modelling
+//  Copyright © 2015 Aijun Bai, Alibaba Inc.
+//  All rights reserved. BSD-2 Licensed.
 //
 
 import Foundation
@@ -64,7 +71,6 @@ public func smoothed(hist: StreamHist, x: Double, window: Bool) -> Double {
       return result / Double(W.count)
     }
   }
-
   return hist.pdf(x)
 }
 
