@@ -19,6 +19,8 @@ import StreamHist
 ///  A semi-Markov model with approximate durations.
 public class SemiMarkov {
   
+  public init() {}
+
   /// The set of States being tracked by this model.
   public var states = Set<State>()
    
@@ -48,14 +50,14 @@ public class SemiMarkov {
     - count: The 'weight' of this transition.
   */
   public func update( i: State, j: State, duration: Double, count: Int = 1 ) {
-    if !states.contains(i) {
-      states.insert(i)
-    }
-    if let idx = states.index(of: j) {
-      states[idx].update(state: i, duration: duration, count: count)
-    } else {
-      j.update(state: i, duration: duration, count: count)
+    if !states.contains(j) {
       states.insert(j)
+    }
+    if let idx = states.index(of: i) {
+      states[idx].update(state: j, duration: duration, count: count)
+    } else {
+      i.update(state: j, duration: duration, count: count)
+      states.insert(i)
     }
   }
   
@@ -188,7 +190,7 @@ public class SemiMarkov {
   public func transitionCount( i: State, j: State ) -> Int {
     if contains(i) {
       if i.contains(j) {
-        return j.counter(state: i)
+        return i.counter(state: j)
       }
     }
     return 0
@@ -223,7 +225,7 @@ public class SemiMarkov {
     var prob = 0.0
     if contains(i) {
       if i.contains(j) {
-        prob = j.durationDensity(state: i, d: d)
+        prob = i.durationDensity(state: j, d: d)
       }
     }
     return max(prob, 1e-6)

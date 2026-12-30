@@ -176,4 +176,22 @@ class SemiMarkovTests: XCTestCase {
       }
     }
   }
+
+  func testDirection() {
+    // Moves are one-way here, so a model that mixes up from and to fails
+    let ac = SemiMarkov()
+    let home = State(id: "home")
+    let work = State(id: "work")
+    let gym = State(id: "gym")
+    ac.batch(transitions: [(home, work, 1.0), (work, home, 9.0),
+                           (home, work, 1.0), (work, gym, 9.0),
+                           (gym, home, 2.0), (home, work, 1.0),
+                           (work, home, 9.0)])
+    XCTAssert(ac.transitionCount(i: work, j: gym) == 1)
+    XCTAssert(ac.transitionCount(i: gym, j: work) == 0)
+    XCTAssert(abs(ac.transitionProbability(i: home, j: work) - 1.0) < 1e-6)
+    XCTAssert(abs(ac.transitionProbability(i: work, j: home) - 2.0/3.0) < 1e-6)
+    XCTAssert(abs(ac.transitionProbability(i: work, j: gym) - 1.0/3.0) < 1e-6)
+    XCTAssert(ac.transitionProbability(i: gym, j: work) <= 1e-6)
+  }
 }
